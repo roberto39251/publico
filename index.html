@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Protótipo navegável</title>
-<script src="./react.js"></script>
-<script src="./react-dom.js"></script>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -113,7 +113,7 @@ input,select,textarea,button{font-family:inherit}
 </nav>
 <sc-if value="{{tela.Main}}" hint-placeholder-val="{{ true }}">
 <main style="flex: 999 1 560px; min-width: 0; padding: 24px 32px 40px; display: flex; flex-direction: column; gap: 20px">
-<sc-if value="{{temAviso}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 6px"><span style="align-self: flex-start; display: inline-flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; padding: 3px 8px; border: 1px dashed #C99A2E; border-radius: 4px; background: #FFF8E6; font-size: 12px; color: #7A4F00"><strong style="font-size: 10px; letter-spacing: 0.6px">SIMULAÇÃO</strong><span>{{faseTitulo}} {{faseMarco}}</span></span><div role="note" style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 16px; border-radius: 8px; background: #DDEDEF; border-left: 4px solid #0E5A6B; color: #18232E; font-size: 13px; line-height: 19px"><span aria-hidden="true" style="flex: 0 0 auto; width: 18px; height: 18px; border-radius: 9px; background: #0E5A6B; color: #FFFFFF; font-size: 12px; font-weight: 700; text-align: center; line-height: 18px">i</span><span>{{faseAviso}}</span></div></div></sc-if>
+<sc-if value="{{temAviso}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 6px"><span style="align-self: flex-start; display: none; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; padding: 3px 8px; border: 1px dashed #C99A2E; border-radius: 4px; background: #FFF8E6; font-size: 12px; color: #7A4F00"><strong style="font-size: 10px; letter-spacing: 0.6px">SIMULAÇÃO</strong><span>{{faseTitulo}} {{faseMarco}}</span></span><div role="note" style="display: none; gap: 10px; align-items: flex-start; padding: 12px 16px; border-radius: 8px; background: #DDEDEF; border-left: 4px solid #0E5A6B; color: #18232E; font-size: 13px; line-height: 19px"><span aria-hidden="true" style="flex: 0 0 auto; width: 18px; height: 18px; border-radius: 9px; background: #0E5A6B; color: #FFFFFF; font-size: 12px; font-weight: 700; text-align: center; line-height: 18px">i</span><span>{{faseAviso}}</span></div></div></sc-if>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center">
 <span style="font-size: 13px; color: #56625F">Painel</span>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
@@ -125,8 +125,13 @@ input,select,textarea,button{font-family:inherit}
 <h1 style="margin: 0; font-size: 26px; font-weight: 700">Painel do PCA</h1>
 <p style="margin: 0; font-size: 14px; color: #56625F">Visão do ciclo, dos prazos e dos indicadores do tenant · M01, RF-025</p>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 16px"><section aria-label="PCA [ano+1] em elaboração" style="flex: 1 1 360px; background: #FFFFFF; border: 1px solid #D6DAD3; border-radius: 8px; padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; font-size: 13px"><div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><h2 style="margin: 0; font-size: 16px; font-weight: 600">PCA [ano+1] · em elaboração</h2><span style="font-size: 12px; color: #56625F">publicação até 30/10 (M6)</span></div><dl style="margin: 0; display: grid; grid-template-columns: minmax(170px, max-content) 1fr; gap: 6px 16px"><dt style="color: #56625F">Fase atual</dt><dd style="margin: 0">Consolidação · até M5</dd><dt style="color: #56625F">Itens</dt><dd style="margin: 0">38 na versão · 4 em consolidação · 2 reprimidos</dd><dt style="color: #56625F">Próximo passo</dt><dd style="margin: 0">Enviar a versão final à aprovação</dd></dl></section></div>
-<section aria-label="Ciclo do exercício" style="background: #FFFFFF; border: 1px solid #D6DAD3; border-radius: 8px; padding: 18px 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; width: 944px"><section aria-label="PCA [ano+1] em elaboração" style="flex: 1 1 360px; background: #FFFFFF; border: 1px solid #D6DAD3; border-radius: 8px; padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; font-size: 13px"><div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><h2 style="margin: 0; font-size: 16px; font-weight: 600">PCA [ano+1] · em elaboração</h2><span style="font-size: 12px; color: #56625F">publicação até 30/10 (M6)</span></div><dl style="margin: 0; display: grid; grid-template-columns: minmax(170px, max-content) 1fr; gap: 6px 16px"><dt style="color: #56625F">Fase atual</dt><dd style="margin: 0">Consolidação · até M5</dd><dt style="color: #56625F">Itens</dt><dd style="margin: 0">38 na versão · 4 em consolidação · 2 reprimidos</dd><dt style="color: #56625F">Próximo passo</dt><dd style="margin: 0">Enviar a versão final à aprovação</dd></dl></section></div>
+<section aria-label="Alertas" style="background: #FFFFFF; border: 1px solid #D6DAD3; border-radius: 8px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Alertas de prazo · RT-06</h2>
+<div style="display: flex; gap: 10px; align-items: center; font-size: 13px"><span style="padding: 2px 8px; border-radius: 4px; box-shadow: inset 0 0 0 1px currentColor; font-size: 12px; font-weight: 600; background: #FFF0D1; color: #7A4F00">Anexo I</span><span>Itens regionais e TRT gestor até [data] (60 dias após a versão preliminar)</span></div>
+<div style="display: flex; gap: 10px; align-items: center; font-size: 13px"><span style="padding: 2px 8px; border-radius: 4px; box-shadow: inset 0 0 0 1px currentColor; font-size: 12px; font-weight: 600; background: #FFF0D1; color: #7A4F00">Anexo I</span><span>Itens nacionais até [data] (30 dias antes da publicação definitiva)</span></div>
+<div style="display: flex; gap: 10px; align-items: center; font-size: 13px"><span style="padding: 2px 8px; border-radius: 4px; box-shadow: inset 0 0 0 1px currentColor; font-size: 12px; font-weight: 600; background: #DDEDEF; color: #0E5A6B">Res. 364</span><span>Publicação da versão definitiva até 30/10</span></div>
+</section><section aria-label="Ciclo do exercício" style="background: #FFFFFF; border: 1px solid #D6DAD3; border-radius: 8px; padding: 18px 20px; display: none; flex-direction: column; gap: 14px">
 <h2 style="margin: 0; font-size: 16px; font-weight: 600">Ciclo do PCA [ano+1]</h2>
 <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
 
@@ -174,17 +179,8 @@ input,select,textarea,button{font-family:inherit}
 <div style="border: 1px solid #D6DAD3; border-radius: 6px; padding: 12px"><div style="font-size: 12px; color: #56625F">IND-05</div><div style="font-size: 20px; font-weight: 700">[índice]</div><div style="font-size: 12px">Transparência (P-33)</div></div>
 </div>
 </section>
-<section aria-label="Alertas" style="background: #FFFFFF; border: 1px solid #D6DAD3; border-radius: 8px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
-<h2 style="margin: 0; font-size: 16px; font-weight: 600">Alertas de prazo · RT-06</h2>
-<div style="display: flex; gap: 10px; align-items: center; font-size: 13px"><span style="padding: 2px 8px; border-radius: 4px; box-shadow: inset 0 0 0 1px currentColor; font-size: 12px; font-weight: 600; background: #FFF0D1; color: #7A4F00">Anexo I</span><span>Itens regionais e TRT gestor até [data] (60 dias após a versão preliminar)</span></div>
-<div style="display: flex; gap: 10px; align-items: center; font-size: 13px"><span style="padding: 2px 8px; border-radius: 4px; box-shadow: inset 0 0 0 1px currentColor; font-size: 12px; font-weight: 600; background: #FFF0D1; color: #7A4F00">Anexo I</span><span>Itens nacionais até [data] (30 dias antes da publicação definitiva)</span></div>
-<div style="display: flex; gap: 10px; align-items: center; font-size: 13px"><span style="padding: 2px 8px; border-radius: 4px; box-shadow: inset 0 0 0 1px currentColor; font-size: 12px; font-weight: 600; background: #DDEDEF; color: #0E5A6B">Res. 364</span><span>Publicação da versão definitiva até 30/10</span></div>
-</section>
-<div style="display: flex; flex-wrap: wrap; gap: 10px">
-<sc-if value="{{pode.verConsol}}" hint-placeholder-val="{{ true }}"><a href="#" onClick="{{ir.Consolidacao}}" style="padding: 10px 16px; border-radius: 6px; background: #0E5A6B; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 600">Ir para a consolidação</a></sc-if><sc-if value="{{naoPode.verConsol}}" hint-placeholder-val="{{ false }}"><button type="button" disabled="" title="Indisponível nesta fase do ciclo ou para os papéis marcados" style="padding: 10px 16px; border-radius: 6px; background: #0E5A6B; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 600; opacity: 0.45; cursor: not-allowed">Ir para a consolidação</button></sc-if>
-<sc-if value="{{pode.verAprov}}" hint-placeholder-val="{{ true }}"><a href="#" onClick="{{ir.Aprovacao}}" style="padding: 10px 16px; border-radius: 6px; border: 1px solid #98A39E; color: #18232E; text-decoration: none; font-size: 14px; background: #FFFFFF">Ver fila de aprovação</a></sc-if><sc-if value="{{naoPode.verAprov}}" hint-placeholder-val="{{ false }}"><button type="button" disabled="" title="Indisponível nesta fase do ciclo ou para os papéis marcados" style="padding: 10px 16px; border-radius: 6px; border: 1px solid #98A39E; color: #18232E; text-decoration: none; font-size: 14px; background: #FFFFFF; opacity: 0.45; cursor: not-allowed">Ver fila de aprovação</button></sc-if>
-<sc-if value="{{pode.verAprov}}" hint-placeholder-val="{{ true }}"><a href="#" onClick="{{ir.Publicacao}}" style="padding: 10px 16px; border-radius: 6px; border: 1px solid #98A39E; color: #18232E; text-decoration: none; font-size: 14px; background: #FFFFFF">Acompanhar publicação</a></sc-if><sc-if value="{{naoPode.verAprov}}" hint-placeholder-val="{{ false }}"><button type="button" disabled="" title="Indisponível nesta fase do ciclo ou para os papéis marcados" style="padding: 10px 16px; border-radius: 6px; border: 1px solid #98A39E; color: #18232E; text-decoration: none; font-size: 14px; background: #FFFFFF; opacity: 0.45; cursor: not-allowed">Acompanhar publicação</button></sc-if>
-</div>
+
+
 </main>
 </sc-if>
 <sc-if value="{{tela.Exercicio}}" hint-placeholder-val="{{ false }}">
